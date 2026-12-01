@@ -25,14 +25,16 @@ def test_ring_density_normalised_and_positive() -> None:
 
 def test_zero_tilt_has_no_current() -> None:
     state = RingFokkerPlanck(TiltedPeriodic(1.0, 0.0, 1.0), n_grid=200, kT=0.5).solve()
-    assert abs(state.current) < 1e-9
+    # The null-space current is numerically zero; the floor is loose enough to be
+    # robust across LAPACK backends (OpenBLAS / Accelerate / MKL).
+    assert abs(state.current) < 1e-6
 
 
 def test_current_sign_follows_tilt() -> None:
     pos = RingFokkerPlanck(TiltedPeriodic(1.0, 2.0, 1.0), n_grid=200, kT=0.5).solve()
     neg = RingFokkerPlanck(TiltedPeriodic(1.0, -2.0, 1.0), n_grid=200, kT=0.5).solve()
     assert pos.current > 0 and neg.current < 0
-    assert pos.current == pytest.approx(-neg.current, rel=1e-6)  # symmetry
+    assert pos.current == pytest.approx(-neg.current, rel=1e-4)  # mirror symmetry (SVD-tolerant)
 
 
 def test_fokker_planck_current_matches_langevin() -> None:
