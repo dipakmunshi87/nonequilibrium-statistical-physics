@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "neqbayes: nonequilibrium statistical physics and its links to Bayesian statistics and machine learning"
+abstract: >-
+  A NumPy package for nonequilibrium statistical physics: overdamped Langevin
+  dynamics and the Fokker-Planck equation, the Jarzynski and Crooks fluctuation
+  theorems, nonequilibrium steady states with entropy production, and
+  score-based diffusion, companion to the notes "Nonequilibrium statistical
+  physics and its links to Bayesian statistics and machine learning".
+type: software
+authors:
+  - family-names: Munshi
+    given-names: Dipak
+version: 0.1.0
+license: GPL-3.0-or-later
+repository-code: "https://github.com/dipakmunshi87/nonequilibrium-statistical-physics"
+keywords:
+  - nonequilibrium statistical physics
+  - fluctuation theorems
+  - Langevin dynamics
+  - entropy production
+  - diffusion models
